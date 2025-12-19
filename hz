@@ -1,0 +1,163 @@
+//1
+
+const car = {
+  manufacturer: "Toyota",
+  model: "Camry",
+  year: 2020,
+  avgSpeed: 100
+};
+
+function displayCarInfo(car) {
+  console.log("Інформація про автомобіль");
+  console.log(`Виробник: ${car.manufacturer}`);
+  console.log(`Модель: ${car.model}`);
+  console.log(`Рік випуску: ${car.year}`);
+  console.log(`Середня швидкість: ${car.avgSpeed} км/год`);
+}
+
+function calculateTravelTime(car, distance) {
+  const drivingTime = distance / car.avgSpeed;
+  const breaks = Math.floor(drivingTime / 4);
+  const totalTime = drivingTime + breaks;
+  
+  console.log(`\nДля подолання ${distance} км:`);
+  console.log(`Час у дорозі: ${drivingTime.toFixed(2)} годин`);
+  console.log(`Кількість перерв: ${breaks}`);
+  console.log(`Загальний час: ${totalTime.toFixed(2)} годин`);
+  
+  return totalTime;
+}
+
+displayCarInfo(car);
+calculateTravelTime(car, 500);
+
+
+//2
+
+const fraction1 = {
+  numerator: 3,
+  denominator: 4
+};
+
+const fraction2 = {
+  numerator: 1,
+  denominator: 6
+};
+
+function gcd(a, b) {
+  a = Math.abs(a);
+  b = Math.abs(b);
+  while (b !== 0) {
+    let temp = b;
+    b = a % b;
+    a = temp;
+  }
+  return a;
+}
+
+function addFractions(f1, f2) {
+  const num = f1.numerator * f2.denominator + f2.numerator * f1.denominator;
+  const den = f1.denominator * f2.denominator;
+  return { numerator: num, denominator: den };
+}
+
+function subtractFractions(f1, f2) {
+  const num = f1.numerator * f2.denominator - f2.numerator * f1.denominator;
+  const den = f1.denominator * f2.denominator;
+  return { numerator: num, denominator: den };
+}
+
+function multiplyFractions(f1, f2) {
+  const num = f1.numerator * f2.numerator;
+  const den = f1.denominator * f2.denominator;
+  return { numerator: num, denominator: den };
+}
+
+function divideFractions(f1, f2) {
+  const num = f1.numerator * f2.denominator;
+  const den = f1.denominator * f2.numerator;
+  return { numerator: num, denominator: den };
+}
+
+function reduceFraction(f) {
+  const divisor = gcd(f.numerator, f.denominator);
+  return {
+    numerator: f.numerator / divisor,
+    denominator: f.denominator / divisor
+  };
+}
+
+console.log("\nОперації з дробами");
+console.log(`Дріб 1: ${fraction1.numerator}/${fraction1.denominator}`);
+console.log(`Дріб 2: ${fraction2.numerator}/${fraction2.denominator}`);
+
+let result = addFractions(fraction1, fraction2);
+console.log(`Додавання: ${result.numerator}/${result.denominator}`);
+result = reduceFraction(result);
+console.log(`Скорочений: ${result.numerator}/${result.denominator}`);
+
+result = subtractFractions(fraction1, fraction2);
+console.log(`Віднімання: ${result.numerator}/${result.denominator}`);
+result = reduceFraction(result);
+console.log(`Скорочений: ${result.numerator}/${result.denominator}`);
+
+
+//3
+
+const time = {
+  hours: 20,
+  minutes: 30,
+  seconds: 45
+};
+
+function displayTime(t) {
+  const h = String(t.hours).padStart(2, '0');
+  const m = String(t.minutes).padStart(2, '0');
+  const s = String(t.seconds).padStart(2, '0');
+  console.log(`${h}:${m}:${s}`);
+}
+
+function normalizeTime(t) {
+  let totalSeconds = t.hours * 3600 + t.minutes * 60 + t.seconds;
+  
+  if (totalSeconds < 0) {
+    totalSeconds = (24 * 3600) + (totalSeconds % (24 * 3600));
+  }
+  
+  totalSeconds = totalSeconds % (24 * 3600);
+  
+  t.hours = Math.floor(totalSeconds / 3600);
+  t.minutes = Math.floor((totalSeconds % 3600) / 60);
+  t.seconds = totalSeconds % 60;
+}
+
+function addSeconds(t, sec) {
+  t.seconds += sec;
+  normalizeTime(t);
+}
+
+function addMinutes(t, min) {
+  t.minutes += min;
+  normalizeTime(t);
+}
+
+function addHours(t, hrs) {
+  t.hours += hrs;
+  normalizeTime(t);
+}
+
+console.log("\nРобота з часом");
+console.log("Початковий час:");
+displayTime(time);
+
+console.log("\n30с: ");
+addSeconds(time, 30);
+displayTime(time);
+
+console.log("\n45хв:");
+addMinutes(time, 45);
+displayTime(time);
+
+console.log("\n5год:");
+addHours(time, 5);
+displayTime(time);
